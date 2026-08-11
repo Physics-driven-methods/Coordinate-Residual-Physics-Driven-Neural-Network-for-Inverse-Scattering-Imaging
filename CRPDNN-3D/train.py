@@ -54,7 +54,6 @@ for epoch in range(num_epochs):
     loss_tv = tv_charbonnier_abs_3d(reChi, imChi)
     loss_bound = torch.relu(-reChi).mean()
 
-    # adaptive scale-balanced weights without EMA
     if epoch < warmup_epochs:
         lambda_tv_eff = torch.tensor(0.0, dtype=torch.float32, device=device)
         lambda_bound_eff = torch.tensor(0.0, dtype=torch.float32, device=device)

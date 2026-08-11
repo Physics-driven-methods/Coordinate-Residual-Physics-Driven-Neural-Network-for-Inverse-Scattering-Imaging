@@ -136,7 +136,6 @@ def compute_scattered_data_for_all_sources_torch(chi, EincGrid, kernels, rxCpl, 
 
     x0_new = [None] * Ni
 
-    # 与电场向量保持相同的体素排列顺序
     chi_vec = chi.permute(2, 1, 0).contiguous().reshape(-1, 1)
 
     def Afun(x):

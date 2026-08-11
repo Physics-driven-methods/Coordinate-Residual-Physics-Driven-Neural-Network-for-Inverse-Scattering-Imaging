@@ -12,7 +12,6 @@ def set_seed(seed=12):
     torch.cuda.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
 
-    # 尽量保证 CUDA 卷积确定性
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
 
@@ -23,10 +22,10 @@ cdtype = torch.complex64
 set_seed(12)
 
 EincGrid = torch.as_tensor(incData[fi], dtype=cdtype, device=device) \
-    .permute(4, 3, 2, 1, 0).contiguous()  # -> (M,M,M,3,Ni)
+    .permute(4, 3, 2, 1, 0).contiguous()
 
 Kmeas = torch.as_tensor(measData[fi], dtype=cdtype, device=device) \
-    .transpose(0, 1).contiguous()  # -> (Ns,Ni)
+    .transpose(0, 1).contiguous()
 
 rxCpl = {
     "Gx": torch.as_tensor(rxCouplingDB[fi]["Gx"], dtype=cdtype, device=device).transpose(0, 1).contiguous(),
